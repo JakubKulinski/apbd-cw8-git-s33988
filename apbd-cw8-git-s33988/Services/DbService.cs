@@ -104,7 +104,7 @@ public class DbService : IDbService
             .FirstOrDefaultAsync();
         if (availableBed == null)
         {
-            throw new NotFoundException($"Bed {dto.BedType} not found");
+            throw new NotFoundException($"No available bed found for the specified criteria and time range");
         }
 
         var assignment = new BedAssignment
